@@ -65,12 +65,12 @@
       </div>
     </div>
 
-    <!-- Sticky Progress Bar (Visible during Steps 1-3) -->
+    <!-- Sticky Progress Bar (Visible during Steps 1-4) -->
     <div id="progressBarWrapper" class="hidden bg-emerald-950/95 border-t border-emerald-500/20 px-4 py-2">
       <div class="max-w-4xl mx-auto">
         <div class="flex justify-between items-center text-xs text-emerald-200 mb-1.5 font-medium">
-          <span id="progressSectionLabel">Bagian 1 dari 3</span>
-          <span id="progressCountLabel">0 / 18 Terjawab</span>
+          <span id="progressSectionLabel">Bagian 1 dari 4</span>
+          <span id="progressCountLabel">0 / 17 Terjawab</span>
         </div>
         <div class="w-full h-2 bg-emerald-900 rounded-full overflow-hidden">
           <div id="progressFill" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-300" style="width: 0%"></div>
@@ -88,19 +88,19 @@
       <div class="rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-950/85 via-slate-900/85 to-emerald-950/85 p-6 sm:p-8 text-white shadow-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-4">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span data-i18n="heroBadge">Ph.D. Dissertation Research Instrument</span>
+          <span data-i18n="heroBadge">Instrumen Penelitian Disertasi Ph.D. • NDHU</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-3" data-i18n="heroTitle">
           Survei Pengalaman Berbicara Bahasa Inggris, Keterlibatan Belajar, dan Kelancaran Berbicara
         </h2>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl" data-i18n="heroSubtitle">
-          Kuesioner ini terdiri dari tiga bagian singkat (sekitar 8–10 menit) yang bertujuan mengevaluasi aspek afektif, keterlibatan aktif, dan persepsi kelancaran berbicara mahasiswa dalam pembelajaran bahasa Inggris.
+          Kuesioner ini terdiri dari tiga skala utama dan satu pertanyaan tambahan singkat (sekitar 8–10 menit) yang bertujuan mengevaluasi aspek afektif, keterlibatan belajar, dan persepsi kelancaran berbicara mahasiswa.
         </p>
 
-        <!-- 3 Instrument Badges -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/10">
+        <!-- Instrument Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10">
           <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
-            <p class="text-xs font-bold text-emerald-300">Appendix A • 18 Butir</p>
+            <p class="text-xs font-bold text-emerald-300">Appendix A • 17 Butir</p>
             <p class="text-sm font-semibold text-white mt-0.5" data-i18n="cardATitle">Kecemasan Berbicara (FLSAS)</p>
           </div>
           <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
@@ -110,6 +110,10 @@
           <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
             <p class="text-xs font-bold text-emerald-300">Appendix C • 16 Butir</p>
             <p class="text-sm font-semibold text-white mt-0.5" data-i18n="cardCTitle">Persepsi Kelancaran (SPSFS)</p>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+            <p class="text-xs font-bold text-teal-300">Supplemental • 1 Butir</p>
+            <p class="text-sm font-semibold text-white mt-0.5" data-i18n="cardDTitle">Preferensi Praktik AI</p>
           </div>
         </div>
       </div>
@@ -143,7 +147,7 @@
         <div id="identitySection" class="opacity-50 pointer-events-none transition-opacity duration-300 space-y-5">
           <div>
             <h3 class="text-base font-bold text-slate-900" data-i18n="identityHeading">2. Identitas Responden</h3>
-            <p class="text-xs text-slate-500 mt-0.5" data-i18n="identitySub">Cukup diisi satu kali untuk ketiga bagian kuesioner.</p>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="identitySub">Cukup diisi satu kali untuk seluruh bagian kuesioner.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -186,7 +190,7 @@
       </div>
     </section>
 
-    <!-- ==================== DYNAMIC SURVEY STEP (STEPS 1, 2, 3) ==================== -->
+    <!-- ==================== DYNAMIC SURVEY STEP (STEPS 1, 2, 3, 4) ==================== -->
     <section id="surveyStep" class="hidden animate-step space-y-6">
       <div class="glass-card rounded-2xl shadow-2xl border border-white/40 p-5 sm:p-8">
         <!-- Section Header -->
@@ -232,7 +236,7 @@
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="successTitle">Terima Kasih! Jawaban Anda Telah Tersimpan</h2>
         <p class="text-sm text-slate-600 leading-relaxed" data-i18n="successDesc">
-          Seluruh tanggapan Anda pada ketiga instrumen penelitian telah berhasil direkam ke dalam database penelitian National Dong Hwa University.
+          Seluruh tanggapan Anda pada seluruh bagian survei penelitian telah berhasil direkam ke dalam database penelitian National Dong Hwa University.
         </p>
 
         <div class="rounded-xl bg-slate-100 border border-slate-200 p-4">
@@ -253,9 +257,7 @@
         <h3 class="font-bold text-base sm:text-lg" data-i18n="modalTitle">Lembar Persetujuan Partisipasi Penelitian (Informed Consent)</h3>
         <button onclick="closeConsentModal()" class="text-emerald-200 hover:text-white text-xl font-bold leading-none">&times;</button>
       </div>
-      <div id="modalBody" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <!-- Populated dynamically by language -->
-      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-end gap-2.5">
         <button type="button" onclick="closeConsentModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100" data-i18n="modalClose">Tutup</button>
         <button type="button" onclick="acceptConsentFromModal()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow" data-i18n="modalAgreeBtn">Saya Setuju & Lanjutkan</button>
@@ -269,12 +271,13 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyFI_lu5frf6kxYCiejVMbXndUiwQqjtVIh-0UZeaTTw98L-sYT6pBNCwnfXDGq7wCbHw/exec';
 
     let currentLang = 'id';
-    let currentStep = 0; // 0 = Intro/Identity, 1 = App A, 2 = App B, 3 = App C
+    let currentStep = 0; // 0 = Intro, 1 = App A (17 core), 2 = App B (15), 3 = App C (16), 4 = Supplemental AI Item (1)
 
     const responses = {
-      A: Array(18).fill(null),
-      B: Array(15).fill(null),
-      C: Array(16).fill(null)
+      A: Array(17).fill(null),  // 17 core FLSAS items (Q1-Q16 & Q18)
+      B: Array(15).fill(null),  // 15 MSES items
+      C: Array(16).fill(null),  // 16 SPSFS items
+      AI: Array(1).fill(null)   // 1 separated AI-specific item (Original Q17)
     };
 
     const UI_TEXT = {
@@ -282,16 +285,17 @@
         navTitle: 'Portal Survei Penelitian Doktoral',
         heroBadge: 'Instrumen Penelitian Disertasi Ph.D. • NDHU',
         heroTitle: 'Survei Pengalaman Berbicara Bahasa Inggris, Keterlibatan Belajar, dan Kelancaran Berbicara',
-        heroSubtitle: 'Kuesioner ini terdiri dari tiga bagian singkat (sekitar 8–10 menit) yang bertujuan mengevaluasi kecemasan berbicara, keterlibatan belajar, dan persepsi kelancaran berbicara mahasiswa.',
+        heroSubtitle: 'Kuesioner ini terdiri dari tiga skala utama dan satu pertanyaan tambahan singkat (sekitar 8–10 menit) yang bertujuan mengevaluasi kecemasan berbicara, keterlibatan belajar, dan persepsi kelancaran berbicara mahasiswa.',
         cardATitle: 'Kecemasan Berbicara (FLSAS)',
         cardBTitle: 'Keterlibatan Mahasiswa (MSES)',
         cardCTitle: 'Persepsi Kelancaran (SPSFS)',
+        cardDTitle: 'Preferensi Praktik AI',
         consentHeading: '1. Lembar Persetujuan Responden (Informed Consent)',
         consentBrief: 'Partisipasi Anda bersifat sukarela dan seluruh data dijamin kerahasiaannya untuk kepentingan riset akademik.',
         btnReadConsent: 'Baca Lembar Persetujuan',
         consentCheckLabel: 'Saya telah membaca dan memahami informasi penelitian di atas, serta secara sukarela menyetujui untuk berpartisipasi dalam survei ini.',
         identityHeading: '2. Identitas Responden',
-        identitySub: 'Cukup diisi satu kali untuk ketiga bagian kuesioner.',
+        identitySub: 'Cukup diisi satu kali untuk seluruh bagian kuesioner.',
         labelName: 'Nama Lengkap *',
         labelNim: 'NIM (Nomor Induk Mahasiswa) *',
         labelGroup: 'Kelompok / Kelas *',
@@ -312,7 +316,7 @@
         errIdentity: 'Mohon lengkapi Nama Lengkap, NIM, Kelompok/Kelas, dan Tahap Pengambilan Data.',
         errIncomplete: 'Masih ada pernyataan yang belum dijawab (ditandai warna merah). Mohon lengkapi seluruh butir sebelum melanjutkan.',
         successTitle: 'Terima Kasih! Jawaban Anda Telah Tersimpan',
-        successDesc: 'Seluruh tanggapan Anda pada ketiga instrumen penelitian telah berhasil direkam ke dalam database penelitian National Dong Hwa University.',
+        successDesc: 'Seluruh tanggapan Anda pada seluruh instrumen penelitian telah berhasil direkam ke dalam database penelitian National Dong Hwa University.',
         receiptLabel: 'Kode Bukti Pengisian (Submission ID)',
         receiptNote: 'Silakan tangkap layar (screenshot) halaman ini sebagai bukti partisipasi jika diperlukan.',
         modalTitle: 'Lembar Persetujuan Partisipasi Penelitian (Informed Consent)',
@@ -321,7 +325,7 @@
         modalHtml: `
           <p><strong>Judul Penelitian:</strong> Pengembangan Kemampuan Berbicara Bahasa Inggris Mahasiswa EFL melalui Praktik Interaktif.</p>
           <p><strong>Institusi Peneliti:</strong> Department of Education and Human Potentials Development, National Dong Hwa University (NDHU), Taiwan.</p>
-          <p><strong>1. Tujuan & Prosedur:</strong> Anda diundang untuk mengisi tiga skala kuesioner (FLSAS, MSES, dan SPSFS) yang membutuhkan waktu sekitar 8–10 menit. Tidak ada jawaban benar atau salah.</p>
+          <p><strong>1. Tujuan & Prosedur:</strong> Anda diundang untuk mengisi tiga skala kuesioner (FLSAS, MSES, dan SPSFS) serta satu pertanyaan tambahan singkat yang membutuhkan waktu sekitar 8–10 menit. Tidak ada jawaban benar atau salah.</p>
           <p><strong>2. Kerahasiaan & Anonimitas:</strong> Identitas (Nama dan NIM) hanya digunakan untuk mencocokkan data <em>Pre-Test</em>, <em>Mid-Test</em>, dan <em>Post-Test</em>. Dalam publikasi ilmiah maupun disertasi, data akan dianalisis secara agregat dan anonim.</p>
           <p><strong>3. Partisipasi Sukarela:</strong> Keikutsertaan Anda sepenuhnya bersifat sukarela dan tidak memengaruhi nilai mata kuliah Anda. Anda berhak menarik diri kapan saja tanpa konsekuensi apa pun.</p>
         `
@@ -330,16 +334,17 @@
         navTitle: 'Doctoral Research Survey Portal',
         heroBadge: 'Ph.D. Dissertation Research Instrument • NDHU',
         heroTitle: 'Survey on English Speaking Anxiety, Student Engagement, and Self-Perceived Fluency',
-        heroSubtitle: 'This questionnaire consists of three short sections (approx. 8–10 minutes) designed to evaluate speaking anxiety, active engagement, and perceived speaking fluency.',
+        heroSubtitle: 'This questionnaire consists of three core scales and one brief supplemental item (approx. 8–10 minutes) designed to evaluate speaking anxiety, active engagement, and perceived speaking fluency.',
         cardATitle: 'Speaking Anxiety (FLSAS)',
         cardBTitle: 'Student Engagement (MSES)',
         cardCTitle: 'Perceived Fluency (SPSFS)',
+        cardDTitle: 'AI Practice Preference',
         consentHeading: '1. Participant Informed Consent',
         consentBrief: 'Your participation is voluntary and all responses are kept strictly confidential for academic research purposes.',
         btnReadConsent: 'Read Informed Consent',
         consentCheckLabel: 'I have read and understood the research information above, and I voluntarily agree to participate in this survey.',
         identityHeading: '2. Participant Information',
-        identitySub: 'Entered once for all three survey sections.',
+        identitySub: 'Entered once for all survey sections.',
         labelName: 'Full Name *',
         labelNim: 'Student ID (NIM) *',
         labelGroup: 'Group / Class *',
@@ -360,7 +365,7 @@
         errIdentity: 'Please complete your Full Name, Student ID, Group/Class, and Test Phase.',
         errIncomplete: 'Some statements have not been answered yet (highlighted in red). Please answer all items before proceeding.',
         successTitle: 'Thank You! Your Responses Have Been Recorded',
-        successDesc: 'All your responses across the three research instruments have been securely saved to the National Dong Hwa University research database.',
+        successDesc: 'All your responses across the research instruments have been securely saved to the National Dong Hwa University research database.',
         receiptLabel: 'Submission Receipt ID',
         receiptNote: 'Please take a screenshot of this page as proof of completion if required.',
         modalTitle: 'Research Participant Informed Consent',
@@ -369,7 +374,7 @@
         modalHtml: `
           <p><strong>Study Title:</strong> Enhancing University EFL Students' Speaking Performance through Interactive Practice.</p>
           <p><strong>Research Institution:</strong> Department of Education and Human Potentials Development, National Dong Hwa University (NDHU), Taiwan.</p>
-          <p><strong>1. Purpose & Procedures:</strong> You are invited to complete three short scales (FLSAS, MSES, and SPSFS) taking approximately 8–10 minutes. There are no right or wrong answers.</p>
+          <p><strong>1. Purpose & Procedures:</strong> You are invited to complete three short scales (FLSAS, MSES, and SPSFS) plus one brief supplemental item taking approximately 8–10 minutes. There are no right or wrong answers.</p>
           <p><strong>2. Confidentiality & Anonymity:</strong> Your Name and Student ID are collected solely to match <em>Pre-Test</em>, <em>Mid-Test</em>, and <em>Post-Test</em> records. All published findings will be reported anonymously in aggregate form.</p>
           <p><strong>3. Voluntary Participation:</strong> Your participation is completely voluntary and will not affect your course grades. You may withdraw at any time without penalty.</p>
         `
@@ -379,11 +384,11 @@
     const SURVEY_DATA = {
       1: {
         key: 'A',
-        badge: 'Bagian 1 / 3 • Appendix A',
-        badgeEn: 'Part 1 / 3 • Appendix A',
+        badge: 'Bagian 1 / 4 • Appendix A',
+        badgeEn: 'Part 1 / 4 • Appendix A',
         title: 'Foreign Language Speaking Anxiety Scale (FLSAS)',
-        instructionId: 'Pernyataan berikut berkaitan dengan perasaan Anda saat berbicara bahasa Inggris. Pilih angka 1 sampai 5 yang paling sesuai dengan diri Anda.',
-        instructionEn: 'The following statements concern your feelings about speaking English. Select a number from 1 to 5 that best reflects your agreement.',
+        instructionId: 'Pernyataan berikut berkaitan dengan perasaan Anda saat berbicara bahasa Inggris secara umum. Pilih angka 1 sampai 5 yang paling sesuai dengan diri Anda.',
+        instructionEn: 'The following statements concern your feelings about speaking English in general. Select a number from 1 to 5 that best reflects your agreement.',
         items: [
           { en: "I feel nervous when asked to speak English without any preparation.", id: "Saya merasa gugup ketika diminta berbicara bahasa Inggris tanpa persiapan." },
           { en: "I never feel quite sure of myself when I am speaking in my English class.", id: "Saya tidak pernah merasa benar-benar yakin pada diri sendiri saat berbicara di kelas bahasa Inggris." },
@@ -401,14 +406,13 @@
           { en: "I do not worry about making mistakes when speaking English.", id: "Saya tidak khawatir membuat kesalahan saat berbicara bahasa Inggris." },
           { en: "I can feel my heart beating fast when I am about to speak in English.", id: "Saya bisa merasakan jantung saya berdetak cepat ketika akan berbicara bahasa Inggris." },
           { en: "I feel overwhelmed by the number of grammar rules I must remember to speak properly.", id: "Saya merasa terbebani dengan banyaknya aturan tata bahasa yang harus diingat agar bisa berbicara dengan benar." },
-          { en: "I am less anxious about practicing English with AI than with human peers.", id: "Saya merasa kurang cemas berlatih bahasa Inggris dengan AI dibandingkan dengan teman manusia." },
           { en: "I feel that making errors during speaking practice is a natural part of the learning process.", id: "Saya merasa bahwa membuat kesalahan saat berlatih berbicara adalah bagian alami dari proses belajar." }
         ]
       },
       2: {
         key: 'B',
-        badge: 'Bagian 2 / 3 • Appendix B',
-        badgeEn: 'Part 2 / 3 • Appendix B',
+        badge: 'Bagian 2 / 4 • Appendix B',
+        badgeEn: 'Part 2 / 4 • Appendix B',
         title: 'Multidimensional Student Engagement Scale (MSES)',
         instructionId: 'Refleksikan kebiasaan, pemikiran, dan perasaan Anda secara umum mengenai kelas berbicara bahasa Inggris dan sesi latihan Anda.',
         instructionEn: 'Please reflect on your general habits, thoughts, and feelings regarding your English-speaking classes and practice sessions.',
@@ -432,8 +436,8 @@
       },
       3: {
         key: 'C',
-        badge: 'Bagian 3 / 3 • Appendix C',
-        badgeEn: 'Part 3 / 3 • Appendix C',
+        badge: 'Bagian 3 / 4 • Appendix C',
+        badgeEn: 'Part 3 / 4 • Appendix C',
         title: 'Self-Perceived Speaking Fluency Scale (SPSFS)',
         instructionId: 'Pernyataan berikut menggambarkan pengalaman pribadi dan kemudahan yang Anda rasakan saat berbicara bahasa Inggris dalam situasi sehari-hari maupun di dalam kelas.',
         instructionEn: 'The following statements describe your personal experience and ease when speaking English in everyday or classroom situations.',
@@ -454,6 +458,17 @@
           { en: "Forming basic questions and responses in English feels natural to me during oral practice.", id: "Membentuk pertanyaan dan tanggapan dasar dalam bahasa Inggris terasa alami bagi saya selama latihan berbicara." },
           { en: "I can connect simple phrases together to tell a short story or explain a basic process in English.", id: "Saya dapat menghubungkan frasa-frasa sederhana untuk menceritakan kisah singkat atau menjelaskan proses dasar dalam bahasa Inggris." },
           { en: "I struggle to organize basic English words into understandable spoken sentences on the spot.", id: "Saya kesulitan menyusun kata-kata bahasa Inggris dasar menjadi kalimat lisan yang dapat dipahami secara spontan." }
+        ]
+      },
+      4: {
+        key: 'AI',
+        badge: 'Bagian 4 / 4 • Pertanyaan Tambahan (Terpisah)',
+        badgeEn: 'Part 4 / 4 • Supplemental Item (Separated)',
+        title: 'AI-Assisted Speaking Practice Comparison',
+        instructionId: 'Pertanyaan terpisah ini bertujuan mengetahui persepsi Anda mengenai kenyamanan berlatih berbicara bahasa Inggris menggunakan AI dibandingkan dengan teman manusia.',
+        instructionEn: 'This separated item explores your perception regarding comfort when practicing English speaking with AI compared to human peers.',
+        items: [
+          { en: "I am less anxious about practicing English with AI than with human peers.", id: "Saya merasa kurang cemas berlatih bahasa Inggris dengan AI dibandingkan dengan teman manusia." }
         ]
       }
     };
@@ -479,7 +494,7 @@
 
       document.getElementById('modalBody').innerHTML = UI_TEXT[lang].modalHtml;
 
-      if (currentStep >= 1 && currentStep <= 3) {
+      if (currentStep >= 1 && currentStep <= 4) {
         renderSurveyStep(currentStep);
       }
     }
@@ -541,7 +556,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Render Questions for Current Step
+    // Render Questions for Current Step (1..4)
     function renderSurveyStep(stepNum) {
       const data = SURVEY_DATA[stepNum];
       const key = data.key;
@@ -552,7 +567,7 @@
       document.getElementById('sectionInstruction').textContent = currentLang === 'id' ? data.instructionId : data.instructionEn;
 
       const btnNextText = document.getElementById('btnNextText');
-      btnNextText.textContent = stepNum < 3 ? UI_TEXT[currentLang].btnNext : UI_TEXT[currentLang].btnSubmit;
+      btnNextText.textContent = stepNum < 4 ? UI_TEXT[currentLang].btnNext : UI_TEXT[currentLang].btnSubmit;
 
       const container = document.getElementById('questionsContainer');
       container.innerHTML = '';
@@ -612,7 +627,7 @@
       const total = responses[key].length;
       const answered = responses[key].filter(v => v !== null).length;
 
-      const secLabel = currentLang === 'id' ? `Bagian ${stepNum} dari 3` : `Part ${stepNum} of 3`;
+      const secLabel = currentLang === 'id' ? `Bagian ${stepNum} dari 4` : `Part ${stepNum} of 4`;
       const cntLabel = currentLang === 'id' ? `${answered} / ${total} Terjawab` : `${answered} / ${total} Answered`;
 
       document.getElementById('progressSectionLabel').textContent = secLabel;
@@ -621,7 +636,8 @@
       const overallAnswered =
         responses.A.filter(v => v !== null).length +
         responses.B.filter(v => v !== null).length +
-        responses.C.filter(v => v !== null).length;
+        responses.C.filter(v => v !== null).length +
+        responses.AI.filter(v => v !== null).length;
       const pct = Math.round((overallAnswered / 49) * 100);
       document.getElementById('progressFill').style.width = `${pct}%`;
     }
@@ -650,7 +666,6 @@
         errBox.textContent = UI_TEXT[currentLang].errIncomplete;
         errBox.classList.remove('hidden');
 
-        // Highlight semua item yang belum diisi
         ansArr.forEach((v, idx) => {
           const el = document.getElementById(`q-card-${idx}`);
           if (v === null && el) {
@@ -664,7 +679,7 @@
         return;
       }
 
-      if (currentStep < 3) {
+      if (currentStep < 4) {
         currentStep += 1;
         renderSurveyStep(currentStep);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -691,7 +706,8 @@
         },
         appendixA: responses.A,
         appendixB: responses.B,
-        appendixC: responses.C
+        appendixC: responses.C,
+        supplementalAI: responses.AI[0]
       };
 
       try {
