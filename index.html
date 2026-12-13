@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDHU Doctoral Research Survey | EFL Speaking Study</title>
+  <link rel="icon" type="image/png" href="logo-ndhu.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #061c17;
+    }
+    .ndhu-backdrop {
+      background-image:
+        linear-gradient(180deg, rgba(5, 31, 24, 0.80) 0%, rgba(7, 25, 21, 0.88) 45%, rgba(6, 20, 17, 0.96) 100%),
+        url('ndhu-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-header {
+      background: rgba(6, 36, 28, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-step {
+      animation: fadeSlide 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="ndhu-backdrop min-h-screen text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="glass-header sticky top-0 z-40 border-b border-emerald-500/20 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="logo-ndhu.png" alt="NDHU Logo" class="h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-full bg-white/95 p-1 shadow-md" onerror="this.style.display='none'" />
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">National Dong Hwa University</p>
+          <h1 class="text-sm sm:text-base font-bold leading-tight text-white" data-i18n="navTitle">Portal Survei Penelitian Doktoral</h1>
+        </div>
+      </div>
+
+      <!-- Real-Time ID / EN Switcher -->
+      <div class="flex items-center bg-emerald-950/90 border border-emerald-500/30 rounded-full p-1 shadow-inner">
+        <button id="btnLangID" onclick="setLanguage('id')" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-emerald-500 text-slate-950 shadow">
+          ID
+        </button>
+        <button id="btnLangEN" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-200 hover:text-white">
+          EN
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Progress Bar (Visible during Steps 1-3) -->
+    <div id="progressBarWrapper" class="hidden bg-emerald-950/95 border-t border-emerald-500/20 px-4 py-2">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center text-xs text-emerald-200 mb-1.5 font-medium">
+          <span id="progressSectionLabel">Bagian 1 dari 3</span>
+          <span id="progressCountLabel">0 / 18 Terjawab</span>
+        </div>
+        <div class="w-full h-2 bg-emerald-900 rounded-full overflow-hidden">
+          <div id="progressFill" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ==================== STEP 0: LANDING & INFORMED CONSENT ==================== -->
+    <section id="step0" class="animate-step space-y-6">
+      <!-- Hero Banner Card -->
+      <div class="rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-950/85 via-slate-900/85 to-emerald-950/85 p-6 sm:p-8 text-white shadow-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="heroBadge">Ph.D. Dissertation Research Instrument</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-3" data-i18n="heroTitle">
+          Survei Pengalaman Berbicara Bahasa Inggris, Keterlibatan Belajar, dan Kelancaran Berbicara
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl" data-i18n="heroSubtitle">
+          Kuesioner ini terdiri dari tiga bagian singkat (sekitar 8–10 menit) yang bertujuan mengevaluasi aspek afektif, keterlibatan aktif, dan persepsi kelancaran berbicara mahasiswa dalam pembelajaran bahasa Inggris.
+        </p>
+
+        <!-- 3 Instrument Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/10">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+            <p class="text-xs font-bold text-emerald-300">Appendix A • 18 Butir</p>
+            <p class="text-sm font-semibold text-white mt-0.5" data-i18n="cardATitle">Kecemasan Berbicara (FLSAS)</p>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+            <p class="text-xs font-bold text-emerald-300">Appendix B • 15 Butir</p>
+            <p class="text-sm font-semibold text-white mt-0.5" data-i18n="cardBTitle">Keterlibatan Mahasiswa (MSES)</p>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+            <p class="text-xs font-bold text-emerald-300">Appendix C • 16 Butir</p>
+            <p class="text-sm font-semibold text-white mt-0.5" data-i18n="cardCTitle">Persepsi Kelancaran (SPSFS)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Informed Consent + Identity Form -->
+      <div class="glass-card rounded-2xl shadow-2xl border border-white/40 p-6 sm:p-8 space-y-6">
+        <!-- Informed Consent Box -->
+        <div class="rounded-xl bg-emerald-50/90 border border-emerald-200 p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-emerald-950" data-i18n="consentHeading">1. Lembar Persetujuan Responden (Informed Consent)</h3>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-1" data-i18n="consentBrief">
+                Partisipasi Anda bersifat sukarela dan seluruh data dijamin kerahasiaannya untuk kepentingan riset akademik.
+              </p>
+            </div>
+            <button type="button" onclick="openConsentModal()" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              <span data-i18n="btnReadConsent">Baca Lembar Persetujuan</span>
+            </button>
+          </div>
+
+          <label class="mt-4 pt-4 border-t border-emerald-200/80 flex items-start gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="consentCheckbox" onchange="toggleIdentityLock()" class="mt-1 h-5 w-5 rounded border-emerald-400 text-emerald-700 focus:ring-emerald-600 cursor-pointer" />
+            <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed" data-i18n="consentCheckLabel">
+              Saya telah membaca dan memahami informasi penelitian di atas, serta secara sukarela menyetujui untuk berpartisipasi dalam survei ini.
+            </span>
+          </label>
+        </div>
+
+        <!-- Participant Identity Fields -->
+        <div id="identitySection" class="opacity-50 pointer-events-none transition-opacity duration-300 space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900" data-i18n="identityHeading">2. Identitas Responden</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="identitySub">Cukup diisi satu kali untuk ketiga bagian kuesioner.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelName">Nama Lengkap *</label>
+              <input type="text" id="inputName" placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelNim">NIM (Nomor Induk Mahasiswa) *</label>
+              <input type="text" id="inputNim" placeholder="Contoh: 2026110045" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelGroup">Kelompok / Kelas *</label>
+              <select id="inputGroup" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm bg-white">
+                <option value="" data-i18n="optSelectGroup">-- Pilih Kelompok / Kelas --</option>
+                <option value="Experimental_Group">Experimental Group (Kelas Eksperimen)</option>
+                <option value="Control_Group">Control Group (Kelas Kontrol)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelPhase">Tahap Pengambilan Data *</label>
+              <select id="inputPhase" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm bg-white">
+                <option value="" data-i18n="optSelectPhase">-- Pilih Tahap Tes --</option>
+                <option value="Pre-Test">Pre-Test (Awal Program)</option>
+                <option value="Mid-Test">Mid-Test (Tengah Program)</option>
+                <option value="Post-Test">Post-Test (Akhir Program)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="step0Error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-700"></div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="startSurvey()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-900/20 transition">
+              <span data-i18n="btnStartSurvey">Mulai Mengisi Survei</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DYNAMIC SURVEY STEP (STEPS 1, 2, 3) ==================== -->
+    <section id="surveyStep" class="hidden animate-step space-y-6">
+      <div class="glass-card rounded-2xl shadow-2xl border border-white/40 p-5 sm:p-8">
+        <!-- Section Header -->
+        <div class="border-b border-slate-200 pb-5 mb-6">
+          <span id="sectionBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">Appendix A</span>
+          <h2 id="sectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Foreign Language Speaking Anxiety Scale</h2>
+          <p id="sectionInstruction" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed"></p>
+
+          <!-- Likert Scale Legend -->
+          <div class="mt-4 grid grid-cols-5 gap-1.5 sm:gap-2 bg-slate-100 p-2.5 rounded-xl text-center">
+            <div><span class="block text-xs font-extrabold text-emerald-800">1</span><span class="text-[10px] sm:text-xs text-slate-600" data-i18n="scale1">Sangat Tidak Setuju</span></div>
+            <div><span class="block text-xs font-extrabold text-emerald-800">2</span><span class="text-[10px] sm:text-xs text-slate-600" data-i18n="scale2">Tidak Setuju</span></div>
+            <div><span class="block text-xs font-extrabold text-emerald-800">3</span><span class="text-[10px] sm:text-xs text-slate-600" data-i18n="scale3">Netral</span></div>
+            <div><span class="block text-xs font-extrabold text-emerald-800">4</span><span class="text-[10px] sm:text-xs text-slate-600" data-i18n="scale4">Setuju</span></div>
+            <div><span class="block text-xs font-extrabold text-emerald-800">5</span><span class="text-[10px] sm:text-xs text-slate-600" data-i18n="scale5">Sangat Setuju</span></div>
+          </div>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="questionsContainer" class="space-y-5"></div>
+
+        <!-- Validation Banner -->
+        <div id="stepValidationError" class="hidden mt-6 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs sm:text-sm font-semibold text-rose-700"></div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+          <button type="button" onclick="prevStep()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+            <span data-i18n="btnBack">← Kembali</span>
+          </button>
+
+          <button type="button" id="btnNextOrSubmit" onclick="nextOrSubmit()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-900/20 transition">
+            <span id="btnNextText">Lanjut ke Bagian Berikutnya →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPLETION SCREEN ==================== -->
+    <section id="stepSuccess" class="hidden animate-step">
+      <div class="glass-card rounded-2xl shadow-2xl border border-white/40 p-8 sm:p-10 text-center max-w-xl mx-auto space-y-5">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="successTitle">Terima Kasih! Jawaban Anda Telah Tersimpan</h2>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="successDesc">
+          Seluruh tanggapan Anda pada ketiga instrumen penelitian telah berhasil direkam ke dalam database penelitian National Dong Hwa University.
+        </p>
+
+        <div class="rounded-xl bg-slate-100 border border-slate-200 p-4">
+          <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold" data-i18n="receiptLabel">Kode Bukti Pengisian (Submission ID)</p>
+          <p id="displaySubmissionId" class="text-lg font-extrabold text-emerald-800 mt-1 select-all">NDHU-2026-XXXXXX</p>
+        </div>
+
+        <p class="text-xs text-slate-400" data-i18n="receiptNote">Silakan tangkap layar (screenshot) halaman ini sebagai bukti partisipasi jika diperlukan.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== INFORMED CONSENT MODAL ==================== -->
+  <div id="consentModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base sm:text-lg" data-i18n="modalTitle">Lembar Persetujuan Partisipasi Penelitian (Informed Consent)</h3>
+        <button onclick="closeConsentModal()" class="text-emerald-200 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <!-- Populated dynamically by language -->
+      </div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-end gap-2.5">
+        <button type="button" onclick="closeConsentModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100" data-i18n="modalClose">Tutup</button>
+        <button type="button" onclick="acceptConsentFromModal()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow" data-i18n="modalAgreeBtn">Saya Setuju & Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI:
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyFI_lu5frf6kxYCiejVMbXndUiwQqjtVIh-0UZeaTTw98L-sYT6pBNCwnfXDGq7wCbHw/exec';
+
+    let currentLang = 'id';
+    let currentStep = 0; // 0 = Intro/Identity, 1 = App A, 2 = App B, 3 = App C
+
+    const responses = {
+      A: Array(18).fill(null),
+      B: Array(15).fill(null),
+      C: Array(16).fill(null)
+    };
+
+    const UI_TEXT = {
+      id: {
+        navTitle: 'Portal Survei Penelitian Doktoral',
+        heroBadge: 'Instrumen Penelitian Disertasi Ph.D. • NDHU',
+        heroTitle: 'Survei Pengalaman Berbicara Bahasa Inggris, Keterlibatan Belajar, dan Kelancaran Berbicara',
+        heroSubtitle: 'Kuesioner ini terdiri dari tiga bagian singkat (sekitar 8–10 menit) yang bertujuan mengevaluasi kecemasan berbicara, keterlibatan belajar, dan persepsi kelancaran berbicara mahasiswa.',
+        cardATitle: 'Kecemasan Berbicara (FLSAS)',
+        cardBTitle: 'Keterlibatan Mahasiswa (MSES)',
+        cardCTitle: 'Persepsi Kelancaran (SPSFS)',
+        consentHeading: '1. Lembar Persetujuan Responden (Informed Consent)',
+        consentBrief: 'Partisipasi Anda bersifat sukarela dan seluruh data dijamin kerahasiaannya untuk kepentingan riset akademik.',
+        btnReadConsent: 'Baca Lembar Persetujuan',
+        consentCheckLabel: 'Saya telah membaca dan memahami informasi penelitian di atas, serta secara sukarela menyetujui untuk berpartisipasi dalam survei ini.',
+        identityHeading: '2. Identitas Responden',
+        identitySub: 'Cukup diisi satu kali untuk ketiga bagian kuesioner.',
+        labelName: 'Nama Lengkap *',
+        labelNim: 'NIM (Nomor Induk Mahasiswa) *',
+        labelGroup: 'Kelompok / Kelas *',
+        optSelectGroup: '-- Pilih Kelompok / Kelas --',
+        labelPhase: 'Tahap Pengambilan Data *',
+        optSelectPhase: '-- Pilih Tahap Tes --',
+        btnStartSurvey: 'Mulai Mengisi Survei',
+        scale1: 'Sangat Tidak Setuju',
+        scale2: 'Tidak Setuju',
+        scale3: 'Netral',
+        scale4: 'Setuju',
+        scale5: 'Sangat Setuju',
+        btnBack: '← Kembali',
+        btnNext: 'Lanjut ke Bagian Berikutnya →',
+        btnSubmit: 'Kirim Semua Jawaban ✓',
+        btnSubmitting: 'Menyimpan Data...',
+        errConsent: 'Silakan centang kotak persetujuan (Informed Consent) terlebih dahulu.',
+        errIdentity: 'Mohon lengkapi Nama Lengkap, NIM, Kelompok/Kelas, dan Tahap Pengambilan Data.',
+        errIncomplete: 'Masih ada pernyataan yang belum dijawab (ditandai warna merah). Mohon lengkapi seluruh butir sebelum melanjutkan.',
+        successTitle: 'Terima Kasih! Jawaban Anda Telah Tersimpan',
+        successDesc: 'Seluruh tanggapan Anda pada ketiga instrumen penelitian telah berhasil direkam ke dalam database penelitian National Dong Hwa University.',
+        receiptLabel: 'Kode Bukti Pengisian (Submission ID)',
+        receiptNote: 'Silakan tangkap layar (screenshot) halaman ini sebagai bukti partisipasi jika diperlukan.',
+        modalTitle: 'Lembar Persetujuan Partisipasi Penelitian (Informed Consent)',
+        modalClose: 'Tutup',
+        modalAgreeBtn: 'Saya Setuju & Lanjutkan',
+        modalHtml: `
+          <p><strong>Judul Penelitian:</strong> Pengembangan Kemampuan Berbicara Bahasa Inggris Mahasiswa EFL melalui Praktik Interaktif.</p>
+          <p><strong>Institusi Peneliti:</strong> Department of Education and Human Potentials Development, National Dong Hwa University (NDHU), Taiwan.</p>
+          <p><strong>1. Tujuan & Prosedur:</strong> Anda diundang untuk mengisi tiga skala kuesioner (FLSAS, MSES, dan SPSFS) yang membutuhkan waktu sekitar 8–10 menit. Tidak ada jawaban benar atau salah.</p>
+          <p><strong>2. Kerahasiaan & Anonimitas:</strong> Identitas (Nama dan NIM) hanya digunakan untuk mencocokkan data <em>Pre-Test</em>, <em>Mid-Test</em>, dan <em>Post-Test</em>. Dalam publikasi ilmiah maupun disertasi, data akan dianalisis secara agregat dan anonim.</p>
+          <p><strong>3. Partisipasi Sukarela:</strong> Keikutsertaan Anda sepenuhnya bersifat sukarela dan tidak memengaruhi nilai mata kuliah Anda. Anda berhak menarik diri kapan saja tanpa konsekuensi apa pun.</p>
+        `
+      },
+      en: {
+        navTitle: 'Doctoral Research Survey Portal',
+        heroBadge: 'Ph.D. Dissertation Research Instrument • NDHU',
+        heroTitle: 'Survey on English Speaking Anxiety, Student Engagement, and Self-Perceived Fluency',
+        heroSubtitle: 'This questionnaire consists of three short sections (approx. 8–10 minutes) designed to evaluate speaking anxiety, active engagement, and perceived speaking fluency.',
+        cardATitle: 'Speaking Anxiety (FLSAS)',
+        cardBTitle: 'Student Engagement (MSES)',
+        cardCTitle: 'Perceived Fluency (SPSFS)',
+        consentHeading: '1. Participant Informed Consent',
+        consentBrief: 'Your participation is voluntary and all responses are kept strictly confidential for academic research purposes.',
+        btnReadConsent: 'Read Informed Consent',
+        consentCheckLabel: 'I have read and understood the research information above, and I voluntarily agree to participate in this survey.',
+        identityHeading: '2. Participant Information',
+        identitySub: 'Entered once for all three survey sections.',
+        labelName: 'Full Name *',
+        labelNim: 'Student ID (NIM) *',
+        labelGroup: 'Group / Class *',
+        optSelectGroup: '-- Select Group / Class --',
+        labelPhase: 'Data Collection Phase *',
+        optSelectPhase: '-- Select Test Phase --',
+        btnStartSurvey: 'Start Survey',
+        scale1: 'Strongly Disagree',
+        scale2: 'Disagree',
+        scale3: 'Neutral',
+        scale4: 'Agree',
+        scale5: 'Strongly Agree',
+        btnBack: '← Back',
+        btnNext: 'Next Section →',
+        btnSubmit: 'Submit All Responses ✓',
+        btnSubmitting: 'Submitting...',
+        errConsent: 'Please check the Informed Consent agreement box first.',
+        errIdentity: 'Please complete your Full Name, Student ID, Group/Class, and Test Phase.',
+        errIncomplete: 'Some statements have not been answered yet (highlighted in red). Please answer all items before proceeding.',
+        successTitle: 'Thank You! Your Responses Have Been Recorded',
+        successDesc: 'All your responses across the three research instruments have been securely saved to the National Dong Hwa University research database.',
+        receiptLabel: 'Submission Receipt ID',
+        receiptNote: 'Please take a screenshot of this page as proof of completion if required.',
+        modalTitle: 'Research Participant Informed Consent',
+        modalClose: 'Close',
+        modalAgreeBtn: 'I Agree & Continue',
+        modalHtml: `
+          <p><strong>Study Title:</strong> Enhancing University EFL Students' Speaking Performance through Interactive Practice.</p>
+          <p><strong>Research Institution:</strong> Department of Education and Human Potentials Development, National Dong Hwa University (NDHU), Taiwan.</p>
+          <p><strong>1. Purpose & Procedures:</strong> You are invited to complete three short scales (FLSAS, MSES, and SPSFS) taking approximately 8–10 minutes. There are no right or wrong answers.</p>
+          <p><strong>2. Confidentiality & Anonymity:</strong> Your Name and Student ID are collected solely to match <em>Pre-Test</em>, <em>Mid-Test</em>, and <em>Post-Test</em> records. All published findings will be reported anonymously in aggregate form.</p>
+          <p><strong>3. Voluntary Participation:</strong> Your participation is completely voluntary and will not affect your course grades. You may withdraw at any time without penalty.</p>
+        `
+      }
+    };
+
+    const SURVEY_DATA = {
+      1: {
+        key: 'A',
+        badge: 'Bagian 1 / 3 • Appendix A',
+        badgeEn: 'Part 1 / 3 • Appendix A',
+        title: 'Foreign Language Speaking Anxiety Scale (FLSAS)',
+        instructionId: 'Pernyataan berikut berkaitan dengan perasaan Anda saat berbicara bahasa Inggris. Pilih angka 1 sampai 5 yang paling sesuai dengan diri Anda.',
+        instructionEn: 'The following statements concern your feelings about speaking English. Select a number from 1 to 5 that best reflects your agreement.',
+        items: [
+          { en: "I feel nervous when asked to speak English without any preparation.", id: "Saya merasa gugup ketika diminta berbicara bahasa Inggris tanpa persiapan." },
+          { en: "I never feel quite sure of myself when I am speaking in my English class.", id: "Saya tidak pernah merasa benar-benar yakin pada diri sendiri saat berbicara di kelas bahasa Inggris." },
+          { en: "I tremble when I know that I'm going to be called on to speak English.", id: "Saya gemetar ketika tahu saya akan ditunjuk untuk berbicara bahasa Inggris." },
+          { en: "I feel confident when speaking English in front of other students.", id: "Saya merasa percaya diri saat berbicara bahasa Inggris di depan mahasiswa lain." },
+          { en: "It frightens me when I don't understand what the teacher is saying in English.", id: "Saya merasa takut ketika saya tidak mengerti apa yang diucapkan dosen dalam bahasa Inggris." },
+          { en: "I start to panic when I have to speak English without preparing in advance.", id: "Saya mulai panik ketika harus berbicara bahasa Inggris tanpa persiapan sebelumnya." },
+          { en: "I am afraid that my classmates will laugh at me when I speak English.", id: "Saya takut teman-teman sekelas akan menertawakan saya saat saya berbicara bahasa Inggris." },
+          { en: "I feel comfortable practicing my English speaking with a partner.", id: "Saya merasa nyaman berlatih berbicara bahasa Inggris dengan teman." },
+          { en: "I get nervous and confused when I am speaking in my English class.", id: "Saya menjadi gugup dan bingung saat berbicara di kelas bahasa Inggris." },
+          { en: "I am afraid that other students' spoken English is better than mine.", id: "Saya takut kemampuan berbicara bahasa Inggris mahasiswa lain lebih baik dari saya." },
+          { en: "I feel very self-conscious about my English pronunciation.", id: "Saya merasa sangat tidak percaya diri dengan pelafalan (pronunciation) bahasa Inggris saya." },
+          { en: "Even if I am well prepared for a speaking task, I feel anxious about it.", id: "Walaupun saya sudah bersiap dengan baik untuk tugas berbicara, saya tetap merasa cemas." },
+          { en: "I often forget words I know when I am speaking English out loud.", id: "Saya sering lupa kosakata yang sebenarnya saya tahu saat berbicara bahasa Inggris dengan lantang." },
+          { en: "I do not worry about making mistakes when speaking English.", id: "Saya tidak khawatir membuat kesalahan saat berbicara bahasa Inggris." },
+          { en: "I can feel my heart beating fast when I am about to speak in English.", id: "Saya bisa merasakan jantung saya berdetak cepat ketika akan berbicara bahasa Inggris." },
+          { en: "I feel overwhelmed by the number of grammar rules I must remember to speak properly.", id: "Saya merasa terbebani dengan banyaknya aturan tata bahasa yang harus diingat agar bisa berbicara dengan benar." },
+          { en: "I am less anxious about practicing English with AI than with human peers.", id: "Saya merasa kurang cemas berlatih bahasa Inggris dengan AI dibandingkan dengan teman manusia." },
+          { en: "I feel that making errors during speaking practice is a natural part of the learning process.", id: "Saya merasa bahwa membuat kesalahan saat berlatih berbicara adalah bagian alami dari proses belajar." }
+        ]
+      },
+      2: {
+        key: 'B',
+        badge: 'Bagian 2 / 3 • Appendix B',
+        badgeEn: 'Part 2 / 3 • Appendix B',
+        title: 'Multidimensional Student Engagement Scale (MSES)',
+        instructionId: 'Refleksikan kebiasaan, pemikiran, dan perasaan Anda secara umum mengenai kelas berbicara bahasa Inggris dan sesi latihan Anda.',
+        instructionEn: 'Please reflect on your general habits, thoughts, and feelings regarding your English-speaking classes and practice sessions.',
+        items: [
+          { en: "I actively participate in discussions and speaking activities during the classes.", id: "Saya berpartisipasi aktif dalam diskusi dan kegiatan berbicara di kelas." },
+          { en: "I consistently completed my autonomous speaking practice outside of class time.", id: "Saya secara konsisten menyelesaikan latihan berbicara mandiri di luar jam kelas." },
+          { en: "I pay careful attention when the instructor or my peers are speaking English.", id: "Saya memperhatikan dengan saksama ketika dosen atau teman-teman berbicara bahasa Inggris." },
+          { en: "If I face a difficult speaking task, I keep trying until I complete it.", id: "Jika saya menghadapi tugas berbicara yang sulit, saya terus mencoba sampai menyelesaikannya." },
+          { en: "I regularly volunteer to answer questions in English during the classes.", id: "Saya rutin menawarkan diri untuk menjawab pertanyaan dalam bahasa Inggris di kelas." },
+          { en: "I try to connect what I learn in speaking practice to real life situations.", id: "Saya berusaha menghubungkan apa yang saya pelajari dalam latihan berbicara dengan situasi kehidupan nyata." },
+          { en: "I actively monitor my own pronunciation and grammar mistakes while speaking.", id: "Saya secara aktif memantau kesalahan pelafalan dan tata bahasa saya sendiri saat berbicara." },
+          { en: "I set specific goals to improve my English-speaking skills each week.", id: "Saya menetapkan tujuan spesifik untuk meningkatkan keterampilan berbicara bahasa Inggris saya setiap minggu." },
+          { en: "When I don't know a word, I use strategies like describing it in other words to keep the conversation going.", id: "Saat saya tidak tahu suatu kata, saya menggunakan strategi seperti mendeskripsikannya dengan kata lain untuk menjaga percakapan tetap berjalan." },
+          { en: "I frequently review feedback (from teachers, peers, or AI) to improve my speaking performance.", id: "Saya sering meninjau masukan (dari dosen, teman, atau AI) untuk meningkatkan performa berbicara saya." },
+          { en: "I find learning to speak English interesting and enjoyable.", id: "Saya merasa belajar berbicara bahasa Inggris itu menarik dan menyenangkan." },
+          { en: "I feel a sense of belonging and comfort in my English class.", id: "Saya merasa diterima dan nyaman di kelas berbicara bahasa Inggris saya." },
+          { en: "I look forward to participating in English-speaking activities.", id: "Saya menantikan untuk berpartisipasi dalam kegiatan berbicara bahasa Inggris." },
+          { en: "I feel motivated to improve my English proficiency level.", id: "Saya merasa termotivasi untuk meningkatkan kemahiran bahasa Inggris saya." },
+          { en: "I feel proud of myself when I can successfully sustain an English conversation.", id: "Saya merasa bangga pada diri sendiri ketika saya berhasil mempertahankan percakapan bahasa Inggris." }
+        ]
+      },
+      3: {
+        key: 'C',
+        badge: 'Bagian 3 / 3 • Appendix C',
+        badgeEn: 'Part 3 / 3 • Appendix C',
+        title: 'Self-Perceived Speaking Fluency Scale (SPSFS)',
+        instructionId: 'Pernyataan berikut menggambarkan pengalaman pribadi dan kemudahan yang Anda rasakan saat berbicara bahasa Inggris dalam situasi sehari-hari maupun di dalam kelas.',
+        instructionEn: 'The following statements describe your personal experience and ease when speaking English in everyday or classroom situations.',
+        items: [
+          { en: "I feel that my thoughts flow smoothly when I speak English on familiar everyday topics.", id: "Saya merasa pikiran saya mengalir dengan lancar saat berbicara bahasa Inggris tentang topik sehari-hari yang akrab." },
+          { en: "Speaking basic English feels mentally comfortable and does not exhaust me quickly.", id: "Berbicara bahasa Inggris dasar terasa nyaman secara mental dan tidak membuat saya cepat lelah." },
+          { en: "I can express simple ideas in English without having to translate every single word in my head first.", id: "Saya dapat mengungkapkan ide-ide sederhana dalam bahasa Inggris tanpa harus menerjemahkan setiap kata di kepala saya terlebih dahulu." },
+          { en: "I often feel mentally blocked when trying to respond during a simple English conversation.", id: "Saya sering merasa pikiran saya buntu saat mencoba merespons dalam percakapan bahasa Inggris sederhana." },
+          { en: "I can maintain a simple English conversation without stopping too often to search for what to say next.", id: "Saya dapat mempertahankan percakapan bahasa Inggris sederhana tanpa terlalu sering berhenti untuk mencari apa yang harus dikatakan selanjutnya." },
+          { en: "My spoken English sounds reasonably continuous when I talk about daily routines or personal experiences.", id: "Tuturan bahasa Inggris saya terdengar cukup berkesinambungan saat saya membicarakan rutinitas harian atau pengalaman pribadi." },
+          { en: "When I forget a specific word while speaking, I can still keep talking using simpler words or expressions.", id: "Ketika saya lupa suatu kata tertentu saat berbicara, saya tetap dapat terus berbicara menggunakan kata atau ungkapan yang lebih sederhana." },
+          { en: "My speech is frequently interrupted by long, uncomfortable pauses even in basic English interactions.", id: "Tuturan saya sering terputus oleh jeda panjang yang canggung bahkan dalam interaksi bahasa Inggris dasar." },
+          { en: "Basic English words come to my mind easily when I need to answer simple questions.", id: "Kosakata bahasa Inggris dasar mudah terlintas di pikiran saya ketika saya perlu menjawab pertanyaan sederhana." },
+          { en: "I can quickly recall everyday vocabulary related to topics such as family, hobbies, campus life, and daily activities.", id: "Saya dapat dengan cepat mengingat kembali kosakata sehari-hari yang berkaitan dengan topik seperti keluarga, hobi, kehidupan kampus, dan aktivitas harian." },
+          { en: "I feel confident that I have enough basic words to keep a short English dialogue going.", id: "Saya merasa yakin memiliki cukup kosakata dasar untuk menjaga dialog singkat dalam bahasa Inggris tetap berjalan." },
+          { en: "It takes me a very long time to remember even common English words during spoken interaction.", id: "Saya membutuhkan waktu yang sangat lama untuk mengingat kosakata bahasa Inggris yang umum sekalipun saat berinteraksi lisan." },
+          { en: "I can put together simple English sentences easily when describing things or sharing opinions.", id: "Saya dapat merangkai kalimat-kalimat bahasa Inggris sederhana dengan mudah saat mendeskripsikan sesuatu atau berbagi pendapat." },
+          { en: "Forming basic questions and responses in English feels natural to me during oral practice.", id: "Membentuk pertanyaan dan tanggapan dasar dalam bahasa Inggris terasa alami bagi saya selama latihan berbicara." },
+          { en: "I can connect simple phrases together to tell a short story or explain a basic process in English.", id: "Saya dapat menghubungkan frasa-frasa sederhana untuk menceritakan kisah singkat atau menjelaskan proses dasar dalam bahasa Inggris." },
+          { en: "I struggle to organize basic English words into understandable spoken sentences on the spot.", id: "Saya kesulitan menyusun kata-kata bahasa Inggris dasar menjadi kalimat lisan yang dapat dipahami secara spontan." }
+        ]
+      }
+    };
+
+    // Language Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnID = document.getElementById('btnLangID');
+      const btnEN = document.getElementById('btnLangEN');
+
+      if (lang === 'id') {
+        btnID.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all bg-emerald-500 text-slate-950 shadow';
+        btnEN.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-200 hover:text-white';
+      } else {
+        btnEN.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all bg-emerald-500 text-slate-950 shadow';
+        btnID.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-200 hover:text-white';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (UI_TEXT[lang][key]) el.textContent = UI_TEXT[lang][key];
+      });
+
+      document.getElementById('modalBody').innerHTML = UI_TEXT[lang].modalHtml;
+
+      if (currentStep >= 1 && currentStep <= 3) {
+        renderSurveyStep(currentStep);
+      }
+    }
+
+    // Modal Controls
+    function openConsentModal() {
+      document.getElementById('modalBody').innerHTML = UI_TEXT[currentLang].modalHtml;
+      document.getElementById('consentModal').classList.remove('hidden');
+    }
+
+    function closeConsentModal() {
+      document.getElementById('consentModal').classList.add('hidden');
+    }
+
+    function acceptConsentFromModal() {
+      document.getElementById('consentCheckbox').checked = true;
+      toggleIdentityLock();
+      closeConsentModal();
+    }
+
+    function toggleIdentityLock() {
+      const checked = document.getElementById('consentCheckbox').checked;
+      const section = document.getElementById('identitySection');
+      if (checked) {
+        section.classList.remove('opacity-50', 'pointer-events-none');
+      } else {
+        section.classList.add('opacity-50', 'pointer-events-none');
+      }
+    }
+
+    // Step 0 -> Step 1
+    function startSurvey() {
+      const errBox = document.getElementById('step0Error');
+      errBox.classList.add('hidden');
+
+      if (!document.getElementById('consentCheckbox').checked) {
+        errBox.textContent = UI_TEXT[currentLang].errConsent;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const name = document.getElementById('inputName').value.trim();
+      const nim = document.getElementById('inputNim').value.trim();
+      const group = document.getElementById('inputGroup').value;
+      const phase = document.getElementById('inputPhase').value;
+
+      if (!name || !nim || !group || !phase) {
+        errBox.textContent = UI_TEXT[currentLang].errIdentity;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('step0').classList.add('hidden');
+      document.getElementById('surveyStep').classList.remove('hidden');
+      document.getElementById('progressBarWrapper').classList.remove('hidden');
+
+      currentStep = 1;
+      renderSurveyStep(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Questions for Current Step
+    function renderSurveyStep(stepNum) {
+      const data = SURVEY_DATA[stepNum];
+      const key = data.key;
+      const ansArr = responses[key];
+
+      document.getElementById('sectionBadge').textContent = currentLang === 'id' ? data.badge : data.badgeEn;
+      document.getElementById('sectionTitle').textContent = data.title;
+      document.getElementById('sectionInstruction').textContent = currentLang === 'id' ? data.instructionId : data.instructionEn;
+
+      const btnNextText = document.getElementById('btnNextText');
+      btnNextText.textContent = stepNum < 3 ? UI_TEXT[currentLang].btnNext : UI_TEXT[currentLang].btnSubmit;
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      data.items.forEach((item, idx) => {
+        const selectedVal = ansArr[idx];
+        const primaryText = currentLang === 'id' ? item.id : item.en;
+        const secondaryText = currentLang === 'id' ? item.en : item.id;
+
+        const card = document.createElement('div');
+        card.id = `q-card-${idx}`;
+        card.className = `rounded-xl border p-4 sm:p-5 transition-all ${
+          selectedVal ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-white'
+        }`;
+
+        let buttonsHtml = '';
+        for (let val = 1; val <= 5; val++) {
+          const isSelected = selectedVal === val;
+          buttonsHtml += `
+            <button type="button" onclick="selectAnswer('${key}', ${idx}, ${val})"
+              class="h-11 sm:h-12 rounded-xl font-extrabold text-sm sm:text-base border transition-all flex items-center justify-center ${
+                isSelected
+                  ? 'bg-emerald-700 border-emerald-700 text-white shadow-md scale-[1.03]'
+                  : 'bg-slate-50 border-slate-300 text-slate-700 hover:border-emerald-500 hover:bg-emerald-50'
+              }">
+              ${val}
+            </button>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-emerald-900 text-white text-xs font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+            <div class="space-y-1">
+              <p class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">${primaryText}</p>
+              <p class="text-xs text-slate-500 italic leading-snug">${secondaryText}</p>
+            </div>
+          </div>
+          <div class="mt-4 pl-0 sm:pl-10 grid grid-cols-5 gap-2">
+            ${buttonsHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateProgress(stepNum);
+    }
+
+    function selectAnswer(key, idx, val) {
+      responses[key][idx] = val;
+      document.getElementById('stepValidationError').classList.add('hidden');
+      renderSurveyStep(currentStep);
+    }
+
+    function updateProgress(stepNum) {
+      const key = SURVEY_DATA[stepNum].key;
+      const total = responses[key].length;
+      const answered = responses[key].filter(v => v !== null).length;
+
+      const secLabel = currentLang === 'id' ? `Bagian ${stepNum} dari 3` : `Part ${stepNum} of 3`;
+      const cntLabel = currentLang === 'id' ? `${answered} / ${total} Terjawab` : `${answered} / ${total} Answered`;
+
+      document.getElementById('progressSectionLabel').textContent = secLabel;
+      document.getElementById('progressCountLabel').textContent = cntLabel;
+
+      const overallAnswered =
+        responses.A.filter(v => v !== null).length +
+        responses.B.filter(v => v !== null).length +
+        responses.C.filter(v => v !== null).length;
+      const pct = Math.round((overallAnswered / 49) * 100);
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function prevStep() {
+      document.getElementById('stepValidationError').classList.add('hidden');
+      if (currentStep === 1) {
+        currentStep = 0;
+        document.getElementById('surveyStep').classList.add('hidden');
+        document.getElementById('progressBarWrapper').classList.add('hidden');
+        document.getElementById('step0').classList.remove('hidden');
+      } else {
+        currentStep -= 1;
+        renderSurveyStep(currentStep);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextOrSubmit() {
+      const key = SURVEY_DATA[currentStep].key;
+      const ansArr = responses[key];
+      const firstUnanswered = ansArr.findIndex(v => v === null);
+
+      if (firstUnanswered !== -1) {
+        const errBox = document.getElementById('stepValidationError');
+        errBox.textContent = UI_TEXT[currentLang].errIncomplete;
+        errBox.classList.remove('hidden');
+
+        // Highlight semua item yang belum diisi
+        ansArr.forEach((v, idx) => {
+          const el = document.getElementById(`q-card-${idx}`);
+          if (v === null && el) {
+            el.classList.remove('border-slate-200', 'bg-white');
+            el.classList.add('border-rose-400', 'bg-rose-50/60');
+          }
+        });
+
+        const targetCard = document.getElementById(`q-card-${firstUnanswered}`);
+        if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (currentStep < 3) {
+        currentStep += 1;
+        renderSurveyStep(currentStep);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        submitAllData();
+      }
+    }
+
+    async function submitAllData() {
+      const btn = document.getElementById('btnNextOrSubmit');
+      const btnText = document.getElementById('btnNextText');
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-not-allowed');
+      btnText.textContent = UI_TEXT[currentLang].btnSubmitting;
+
+      const payload = {
+        meta: {
+          name: document.getElementById('inputName').value.trim(),
+          nim: document.getElementById('inputNim').value.trim(),
+          group: document.getElementById('inputGroup').value,
+          phase: document.getElementById('inputPhase').value,
+          consent: 'Agreed',
+          lang: currentLang.toUpperCase()
+        },
+        appendixA: responses.A,
+        appendixB: responses.B,
+        appendixC: responses.C
+      };
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.status === 'success') {
+          document.getElementById('displaySubmissionId').textContent = result.submissionId;
+          document.getElementById('surveyStep').classList.add('hidden');
+          document.getElementById('progressBarWrapper').classList.add('hidden');
+          document.getElementById('stepSuccess').classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error(result.message || 'Server error');
+        }
+      } catch (err) {
+        alert('Gagal mengirim data / Submission failed: ' + err.message);
+        btn.disabled = false;
+        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        btnText.textContent = UI_TEXT[currentLang].btnSubmit;
+      }
+    }
+  </script>
+</body>
+</html>
